@@ -1,5 +1,3 @@
-import { resolveMx } from "dns/promises";
-
 /**
  * Common disposable / temporary email domains.
  * Keep this list focused on high-signal providers — not every obscure domain.
@@ -74,6 +72,7 @@ export function isDisposableEmail(email: string): boolean {
  */
 export async function hasMxRecords(domain: string): Promise<boolean> {
   try {
+    const { resolveMx } = await import("dns/promises");
     const records = await resolveMx(domain);
     return Array.isArray(records) && records.length > 0;
   } catch (error) {
@@ -104,21 +103,26 @@ export async function hasMxRecords(domain: string): Promise<boolean> {
 export async function validateEmailDeliverability(
   email: string
 ): Promise<string | null> {
-  const normalised = email.trim().toLowerCase();
-  const domain = getEmailDomain(normalised);
+  try {
+    const normalised = email.trim().toLowerCase();
+    const domain = getEmailDomain(normalised);
 
-  if (!domain) {
-    return "Please enter a valid email address.";
+    if (!domain) {
+      return "Please enter a valid email address.";
+    }
+
+    if (isDisposableEmail(normalised)) {
+      return "Please use a permanent email address, not a temporary one.";
+    }
+
+    const canReceiveMail = await hasMxRecords(domain);
+    if (!canReceiveMail) {
+      return "This email domain does not appear to accept mail. Please check and try again.";
+    }
+
+    return null;
+  } catch (error) {
+    console.error("Email deliverability check failed:", error);
+    return null;
   }
-
-  if (isDisposableEmail(normalised)) {
-    return "Please use a permanent email address, not a temporary one.";
-  }
-
-  const canReceiveMail = await hasMxRecords(domain);
-  if (!canReceiveMail) {
-    return "This email domain does not appear to accept mail. Please check and try again.";
-  }
-
-  return null;
 }

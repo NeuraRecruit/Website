@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { createSupabaseClient } from "@/lib/supabase/server";
+import { createSupabaseAdmin, createSupabaseClient } from "@/lib/supabase/server";
 import { sendContactNotification } from "@/lib/email";
 import { checkSpam } from "@/lib/spam";
 import { validateEmailDeliverability } from "@/lib/email-validation";
@@ -28,9 +28,13 @@ export async function submitContact(
 ): Promise<ContactState> {
   if (checkSpam(formData)) return { success: true };
 
-  const ip = await getTrustedIp();
-  if (await isRateLimited(`contact:${ip}`, 5, 10 * 60 * 1000)) {
-    return { error: "Too many submissions. Please try again later." };
+  try {
+    const ip = await getTrustedIp();
+    if (await isRateLimited(`contact:${ip}`, 5, 10 * 60 * 1000)) {
+      return { error: "Too many submissions. Please try again later." };
+    }
+  } catch (error) {
+    console.error("Contact rate limit check failed:", error);
   }
 
   const raw = {
@@ -65,34 +69,60 @@ export async function submitContact(
     return { fieldErrors: { email: [emailError] } };
   }
 
+  const payload = {
+    full_name: parsed.data.full_name,
+    email: parsed.data.email,
+    phone: parsed.data.phone || null,
+    company: parsed.data.company || null,
+    message: messageWithContext,
+    request_callback: false,
+  };
+
+  let saved = false;
   try {
-    const supabase = createSupabaseClient();
-    const { error } = await supabase.from("contact_messages").insert({
-      full_name: parsed.data.full_name,
-      email: parsed.data.email,
-      phone: parsed.data.phone || null,
-      company: parsed.data.company || null,
-      message: messageWithContext,
+    const supabase = createSupabaseAdmin();
+    const { error } = await supabase.from("contact_messages").insert(payload);
+    if (error) {
+      console.error("Contact insert failed:", error.message, error.code, error.details);
+    } else {
+      saved = true;
+    }
+  } catch (error) {
+    console.error("Contact insert threw:", error);
+    try {
+      const supabase = createSupabaseClient();
+      const { error: anonError } = await supabase.from("contact_messages").insert(payload);
+      if (anonError) {
+        console.error("Contact anon insert failed:", anonError.message);
+      } else {
+        saved = true;
+      }
+    } catch (anonThrow) {
+      console.error("Contact anon insert threw:", anonThrow);
+    }
+  }
+
+  let emailed = false;
+  try {
+    await sendContactNotification({
+      full_name: payload.full_name,
+      email: payload.email,
+      phone: payload.phone,
+      company: payload.company,
+      message: payload.message,
       request_callback: false,
     });
-
-    if (error) {
-      return { error: "Failed to send message. Please try again." };
-    }
-
-    sendContactNotification({
-      full_name: parsed.data.full_name,
-      email: parsed.data.email,
-      phone: parsed.data.phone ?? null,
-      company: parsed.data.company ?? null,
-      message: messageWithContext,
-      request_callback: false,
-    }).catch(() => null);
-
-    return { success: true };
-  } catch {
-    return {
-      error: "Contact service unavailable. Please email hello@neurarecruitment.com",
-    };
+    emailed = true;
+  } catch (error) {
+    console.error("Contact email notification failed:", error);
   }
+
+  if (saved || emailed) {
+    return { success: true };
+  }
+
+  return {
+    error:
+      "Failed to send message. Please email hello@neurarecruitment.com or call us.",
+  };
 }
