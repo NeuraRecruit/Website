@@ -9,18 +9,50 @@ import { isRateLimited } from "@/lib/rate-limit";
 import { getTrustedIp } from "@/lib/request-ip";
 
 const contactSchema = z.object({
-  full_name: z.string().min(2, "Name is required"),
+  full_name: z.string().min(2, "Minimum 2 characters"),
   email: z.string().email("Valid email required"),
-  phone: z.string().optional(),
+  phone: z
+    .string()
+    .optional()
+    .refine(
+      (value) => !value || /^\+?[0-9]+$/.test(value),
+      "Use numbers and + only"
+    ),
   company: z.string().optional(),
-  message: z.string().min(10, "Please provide more detail"),
+  message: z.string().min(10, "Minimum 10 characters"),
 });
+
+export type ContactValues = {
+  full_name: string;
+  email: string;
+  phone: string;
+  company: string;
+  company_size: string;
+  hiring_challenge: string;
+  roles_per_year: string;
+  message: string;
+};
 
 export type ContactState = {
   success?: boolean;
   error?: string;
   fieldErrors?: Record<string, string[]>;
+  values?: ContactValues;
 };
+
+function formValues(formData: FormData): ContactValues {
+  const str = (key: string) => String(formData.get(key) ?? "");
+  return {
+    full_name: str("full_name"),
+    email: str("email"),
+    phone: str("phone"),
+    company: str("company"),
+    company_size: str("company_size"),
+    hiring_challenge: str("hiring_challenge"),
+    roles_per_year: str("roles_per_year"),
+    message: str("message"),
+  };
+}
 
 export async function submitContact(
   _prevState: ContactState,
@@ -28,35 +60,34 @@ export async function submitContact(
 ): Promise<ContactState> {
   if (checkSpam(formData)) return { success: true };
 
+  const values = formValues(formData);
+
   try {
     const ip = await getTrustedIp();
     if (await isRateLimited(`contact:${ip}`, 5, 10 * 60 * 1000)) {
-      return { error: "Too many submissions. Please try again later." };
+      return { error: "Too many submissions. Please try again later.", values };
     }
   } catch (error) {
     console.error("Contact rate limit check failed:", error);
   }
 
   const raw = {
-    full_name: formData.get("full_name"),
-    email: formData.get("email"),
-    phone: formData.get("phone") || undefined,
-    company: formData.get("company") || undefined,
-    message: formData.get("message"),
+    full_name: values.full_name,
+    email: values.email,
+    phone: values.phone || undefined,
+    company: values.company || undefined,
+    message: values.message,
   };
 
   const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
-    return { fieldErrors: parsed.error.flatten().fieldErrors };
+    return { fieldErrors: parsed.error.flatten().fieldErrors, values };
   }
 
   const extras = [
-    formData.get("company_size") &&
-      `Company size: ${String(formData.get("company_size"))}`,
-    formData.get("hiring_challenge") &&
-      `Biggest hiring challenge: ${String(formData.get("hiring_challenge"))}`,
-    formData.get("roles_per_year") &&
-      `Roles hired per year: ${String(formData.get("roles_per_year"))}`,
+    values.company_size && `Company size: ${values.company_size}`,
+    values.hiring_challenge && `Biggest hiring challenge: ${values.hiring_challenge}`,
+    values.roles_per_year && `Roles hired per year: ${values.roles_per_year}`,
   ].filter(Boolean) as string[];
 
   const messageWithContext =
@@ -66,7 +97,7 @@ export async function submitContact(
 
   const emailError = await validateEmailDeliverability(parsed.data.email);
   if (emailError) {
-    return { fieldErrors: { email: [emailError] } };
+    return { fieldErrors: { email: [emailError] }, values };
   }
 
   const payload = {
@@ -124,5 +155,6 @@ export async function submitContact(
   return {
     error:
       "Failed to send message. Please email hello@neurarecruitment.com or call us.",
+    values,
   };
 }

@@ -3,19 +3,25 @@ import { cn } from "@/lib/utils";
 type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   error?: string;
+  hint?: string;
 };
 
-export function Input({ label, error, className, id, required, ...props }: InputProps) {
+export function Input({ label, error, hint, className, id, required, ...props }: InputProps) {
   const inputId = id || props.name;
 
   return (
     <div className="space-y-2">
       <label htmlFor={inputId} className="block text-sm font-medium text-text-light">
         {label}
-        {required && <span className="text-accent"> *</span>}
+        {required && (
+          <span className="ml-1 text-base font-semibold text-accent" aria-hidden>
+            *
+          </span>
+        )}
       </label>
       <input
         id={inputId}
+        required={required}
         className={cn(
           "h-12 w-full rounded-xl border border-border bg-white px-4 text-base text-text-light placeholder:text-text-secondary/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20",
           error && "border-red-500/50",
@@ -23,6 +29,7 @@ export function Input({ label, error, className, id, required, ...props }: Input
         )}
         {...props}
       />
+      {hint && <p className="text-xs text-text-secondary">{hint}</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </div>
   );
@@ -31,18 +38,33 @@ export function Input({ label, error, className, id, required, ...props }: Input
 type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label: string;
   error?: string;
+  hint?: string;
 };
 
-export function Textarea({ label, error, className, id, ...props }: TextareaProps) {
+export function Textarea({
+  label,
+  error,
+  hint,
+  className,
+  id,
+  required,
+  ...props
+}: TextareaProps) {
   const inputId = id || props.name;
 
   return (
     <div className="space-y-2">
       <label htmlFor={inputId} className="block text-sm font-medium text-text-light">
         {label}
+        {required && (
+          <span className="ml-1 text-base font-semibold text-accent" aria-hidden>
+            *
+          </span>
+        )}
       </label>
       <textarea
         id={inputId}
+        required={required}
         className={cn(
           "min-h-[140px] w-full resize-y rounded-xl border border-border bg-white px-4 py-3 text-base text-text-light placeholder:text-text-secondary/60 transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20",
           error && "border-red-500/50",
@@ -50,6 +72,7 @@ export function Textarea({ label, error, className, id, ...props }: TextareaProp
         )}
         {...props}
       />
+      {hint && <p className="text-xs text-text-secondary">{hint}</p>}
       {error && <p className="text-sm text-red-400">{error}</p>}
     </div>
   );
@@ -61,16 +84,30 @@ type SelectProps = React.SelectHTMLAttributes<HTMLSelectElement> & {
   options: readonly string[] | { label: string; value: string }[];
 };
 
-export function Select({ label, error, options, className, id, ...props }: SelectProps) {
+export function Select({
+  label,
+  error,
+  options,
+  className,
+  id,
+  required,
+  ...props
+}: SelectProps) {
   const inputId = id || props.name;
 
   return (
     <div className="space-y-2">
       <label htmlFor={inputId} className="block text-sm font-medium text-text-light">
         {label}
+        {required && (
+          <span className="ml-1 text-base font-semibold text-accent" aria-hidden>
+            *
+          </span>
+        )}
       </label>
       <select
         id={inputId}
+        required={required}
         className={cn(
           "h-12 w-full rounded-xl border border-border bg-white px-4 text-base text-text-light transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20",
           error && "border-red-500/50",
