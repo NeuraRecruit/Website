@@ -17,8 +17,8 @@ export function StickyCTA() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 z-40 sm:hidden">
-      <Button href="/apply" className="w-full shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
-        Get Started
+      <Button href="/contact" className="w-full shadow-[0_8px_32px_rgba(0,0,0,0.12)]">
+        Book a call
       </Button>
     </div>
   );

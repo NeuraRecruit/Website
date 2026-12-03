@@ -5,7 +5,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Neura Recruitment. Call us directly, or send us a message.",
+    "Book a call with Neura Recruitment Consultancy. Tell us how you hire today and we will get back to you.",
 };
 
 export default function ContactPage() {
@@ -14,8 +14,8 @@ export default function ContactPage() {
       <div className="mx-auto w-full max-w-2xl">
         <SectionHeader
           eyebrow="Contact"
-          title="Call or send us a message"
-          description="Prefer to talk? Call us directly — or drop us a line below and we'll get back to you."
+          title="Tell us how you hire today"
+          description="Book a call. Share how hiring works in your business — or drop us a line below and we will get back to you."
           align="center"
           className="mb-8 sm:mb-10"
         />

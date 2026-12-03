@@ -9,8 +9,8 @@ export default function BlogPage() {
     <Section className="min-h-[80vh] pt-28 sm:pt-32">
       <SectionHeader
         eyebrow="Insights"
-        title="Advice for health & safety and construction professionals"
-        description="Practical guidance on careers, qualifications, and hiring in UK health & safety and construction."
+        title="Practical hiring advice for growing businesses"
+        description="How to hire without an HR team — plus the health & safety and construction market knowledge we use every week."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">

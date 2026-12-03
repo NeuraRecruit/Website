@@ -1,5 +1,12 @@
 import Link from "next/link";
-import { CONTACT, LEGAL_LINKS, NAV_LINKS, SITE_NAME, SOCIALS } from "@/lib/constants";
+import {
+  CONTACT,
+  LEGAL_COMPANY_NAME,
+  LEGAL_LINKS,
+  NAV_LINKS,
+  SITE_NAME,
+  SOCIALS,
+} from "@/lib/constants";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,7 +22,7 @@ export function Footer() {
             Neura
           </Link>
           <p className="mt-4 text-sm text-text-secondary">
-            Building the teams that build the future. Specialists in health &amp; safety and construction recruitment across the UK.
+            We help small businesses hire properly — with a process you can run. Hiring consultancy for growing businesses across the UK.
           </p>
         </div>
 
@@ -93,7 +100,7 @@ export function Footer() {
           </div>
           <div className="flex flex-col gap-2 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <p className="text-xs text-text-secondary">
-              {SITE_NAME} Ltd. Company No. 17274084. Registered in England & Wales.
+              {LEGAL_COMPANY_NAME}. Company No. 17274084. Registered in England & Wales.
             </p>
             <p className="text-xs text-text-secondary">
               &copy; {year} {SITE_NAME}. All rights reserved.

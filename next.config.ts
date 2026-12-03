@@ -42,6 +42,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      { source: "/jobs", destination: "/services", permanent: true },
+      { source: "/jobs/:path*", destination: "/services", permanent: true },
+      { source: "/candidates", destination: "/", permanent: true },
+      { source: "/candidates/:path*", destination: "/", permanent: true },
+      { source: "/employers", destination: "/services", permanent: true },
+      { source: "/employers/:path*", destination: "/services", permanent: true },
+      { source: "/apply", destination: "/contact", permanent: true },
+      { source: "/apply/:path*", destination: "/contact", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

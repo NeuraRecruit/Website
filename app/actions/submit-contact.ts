@@ -46,6 +46,20 @@ export async function submitContact(
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
 
+  const extras = [
+    formData.get("company_size") &&
+      `Company size: ${String(formData.get("company_size"))}`,
+    formData.get("hiring_challenge") &&
+      `Biggest hiring challenge: ${String(formData.get("hiring_challenge"))}`,
+    formData.get("roles_per_year") &&
+      `Roles hired per year: ${String(formData.get("roles_per_year"))}`,
+  ].filter(Boolean) as string[];
+
+  const messageWithContext =
+    extras.length > 0
+      ? `${parsed.data.message}\n\n---\n${extras.join("\n")}`
+      : parsed.data.message;
+
   const emailError = await validateEmailDeliverability(parsed.data.email);
   if (emailError) {
     return { fieldErrors: { email: [emailError] } };
@@ -58,7 +72,7 @@ export async function submitContact(
       email: parsed.data.email,
       phone: parsed.data.phone || null,
       company: parsed.data.company || null,
-      message: parsed.data.message,
+      message: messageWithContext,
       request_callback: false,
     });
 
@@ -71,7 +85,7 @@ export async function submitContact(
       email: parsed.data.email,
       phone: parsed.data.phone ?? null,
       company: parsed.data.company ?? null,
-      message: parsed.data.message,
+      message: messageWithContext,
       request_callback: false,
     }).catch(() => null);
 

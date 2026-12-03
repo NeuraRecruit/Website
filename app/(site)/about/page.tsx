@@ -7,7 +7,7 @@ import { FOUNDERS } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Neura Recruitment specialises in health & safety and construction recruitment — a relationship-driven partner helping people and businesses grow through better hiring decisions.",
+    "Neura Recruitment Consultancy helps growing businesses hire properly. Recruiters who now design hiring processes small firms can run, with deep experience in health & safety and construction.",
 };
 
 export default function AboutPage() {
@@ -16,8 +16,8 @@ export default function AboutPage() {
       <Section className="pt-28 sm:pt-32" blueprint>
         <SectionHeader
           eyebrow="About Neura"
-          title="More consultancy than agency"
-          description="We founded Neura because recruitment deserved better — less noise, more substance, and relationships that last. We specialise in health &amp; safety and construction recruitment — connecting the people who keep projects safe and moving."
+          title="Recruiters who now help businesses hire better"
+          description="We started in recruitment. We still know how to run a search. The work that lasts is teaching a growing business how to hire well — and leaving them with a process they can run."
         />
       </Section>
 
@@ -27,28 +27,28 @@ export default function AboutPage() {
             <h3 className="text-2xl font-semibold text-text-light sm:text-3xl">Our Story</h3>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-text-secondary">
               <p>
-                Great businesses are built by great people. We believe hiring should
-                be thoughtful, relationship-led, and aligned with long-term goals.
+                Great businesses are built by great people. Hiring should be
+                thoughtful, consistent, and aligned with how the business actually
+                works — not a scramble every time someone leaves.
               </p>
               <p>
-                Neura was built on a simple belief: recruitment should be
-                relationship-driven, not transactional. We take the time to understand
-                what candidates want from their careers and what employers need from
-                their teams. While we bring that consultancy-first approach to every
-                brief, our core focus is health &amp; safety and construction — from
-                HSE leadership to site-based roles.
+                Neura was built because too many small firms hire by guesswork: a job
+                board, a few chats, a decision made in a hurry. We take the time to
+                understand how you hire today, then design something you can run
+                again. Our background is hands-on recruitment. Our depth is health
+                &amp; safety and construction. We work with growing businesses across
+                the UK.
               </p>
               <p>
-                Our approach is built around clarity, consistency, and trust — helping
-                businesses hire with confidence and helping people move into roles
-                where they can thrive.
+                We can still support a live search when you need it. The point of the
+                work is a hiring process that still works after we leave.
               </p>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border">
             <Image
               src="/images/about-team.webp"
-              alt="Recruitment consultation meeting"
+              alt="Hiring consultation meeting"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -64,9 +64,8 @@ export default function AboutPage() {
               Mission
             </p>
             <p className="mt-4 text-lg leading-relaxed text-text-light">
-              To connect exceptional people with meaningful opportunities through
-              genuine relationships, deep market insight, and an unwavering
-              commitment to quality.
+              To help growing businesses stop hiring by guesswork — with a process
+              that works, and support to run it.
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-bg-secondary/60 p-8 sm:p-10">
@@ -74,8 +73,8 @@ export default function AboutPage() {
               Vision
             </p>
             <p className="mt-4 text-lg leading-relaxed text-text-light">
-              To redefine recruitment in the UK — setting the standard for trust,
-              professionalism, and long-term thinking in every partnership we build.
+              To be the hiring expert in the corner of small UK businesses: practical,
+              plain-speaking, and useful long after a role is filled.
             </p>
           </div>
         </div>
@@ -97,7 +96,7 @@ export default function AboutPage() {
               Built on relationships, trust, and long-term thinking, we lead Neura —
               Deividas Grigas and James Cox. With over five years in recruitment,
               we bring a consultancy-first approach to hiring, helping businesses hire
-              with confidence and helping candidates make meaningful career moves.
+              with confidence and leave with a process they can run.
             </p>
           </div>
 
@@ -175,7 +174,7 @@ export default function AboutPage() {
           </div>{/* end photos row */}
         </div>
         <div className="mt-12 text-center">
-          <Button href="/apply">Work With Us</Button>
+          <Button href="/contact">Book a call</Button>
         </div>
       </Section>
     </>

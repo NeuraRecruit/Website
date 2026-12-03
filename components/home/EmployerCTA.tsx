@@ -23,15 +23,15 @@ export function EmployerCTA() {
           }}
         />
         <h2 className="relative text-3xl font-semibold tracking-tight text-text-light sm:text-4xl lg:text-5xl">
-          Need talent?
+          Want a hiring process that actually works?
         </h2>
         <p className="relative mx-auto mt-4 max-w-xl text-base text-text-secondary sm:text-lg">
-          Partner with Neura to access skilled health &amp; safety and construction
-          professionals across the UK.
+          Tell us how you hire today. We&apos;ll show you where the process is leaking
+          time and good people — and what to do next.
         </p>
         <div className="relative mt-8">
-          <Button href="/apply?type=client" size="lg">
-            Book a Consultation
+          <Button href="/contact" size="lg">
+            Book a call
           </Button>
         </div>
       </motion.div>

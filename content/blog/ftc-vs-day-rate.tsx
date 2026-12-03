@@ -199,10 +199,9 @@ export function FtcVsDayRateContent() {
       </p>
 
       <BlogContactFooter>
-        At Neura Recruitment we support clients across permanent, fixed-term and day-rate hiring in
-        Health, Safety, Environment and construction, including the payroll and compliance side,
-        inside or outside IR35. If you&apos;re weighing up how to structure a role, we&apos;d be glad to talk it
-        through.
+        We help businesses decide how to structure a role — permanent, fixed-term or day-rate —
+        as part of a hiring process they can run. If you&apos;re weighing that up, we&apos;d be glad to
+        talk it through.
       </BlogContactFooter>
     </BlogArticleBody>
   );

@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
 import { getLogoDataUri } from "@/lib/site-logo";
+import { SITE_NAME, SITE_TAGLINE } from "@/lib/constants";
 
 export const runtime = "nodejs";
-export const alt = "Neura Recruitment";
+export const alt = SITE_NAME;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -43,22 +44,22 @@ export default async function Image() {
           width={380}
           height={107}
           style={{ objectFit: "contain" }}
-          alt="Neura Recruitment"
+          alt={SITE_NAME}
         />
 
         {/* Tagline */}
         <p
           style={{
             marginTop: 36,
-            fontSize: 30,
+            fontSize: 26,
             color: "#6b7280",
             letterSpacing: "0.015em",
             textAlign: "center",
-            maxWidth: 700,
+            maxWidth: 780,
             lineHeight: 1.4,
           }}
         >
-          Building the teams that build the future.
+          {SITE_TAGLINE}
         </p>
 
         {/* URL */}

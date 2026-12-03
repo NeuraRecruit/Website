@@ -151,8 +151,8 @@ export function HealthSafetyCvGuideContent() {
       <p>If the answer&apos;s yes to all three, you&apos;re in good shape.</p>
 
       <BlogContactFooter>
-        If you&apos;re a Health, Safety, Environment or Sustainability professional thinking about your
-        next move, we&apos;d be glad to help, including a straight, honest review of your CV.
+        If you&apos;re hiring and want a clearer brief or a better way to read CVs, we&apos;d be glad to
+        help.
       </BlogContactFooter>
     </BlogArticleBody>
   );

@@ -1,18 +1,18 @@
-export const SITE_NAME = "Neura Recruitment";
-export const SITE_TAGLINE = "Building the teams that build the future.";
+export const SITE_NAME = "Neura Recruitment Consultancy";
+export const LEGAL_COMPANY_NAME = "Neura Recruitment Limited";
+export const SITE_TAGLINE =
+  "We help small businesses hire properly — with a process you can run.";
 export const SITE_DESCRIPTION =
-  "A modern relationship-driven recruitment partner connecting professionals with exceptional opportunities in health & safety and construction across the UK.";
+  "Hiring consultancy for growing businesses. We design and build a recruitment process you can run, and we can support live hiring when you need it. Deep experience in health & safety and construction, working with small businesses across the UK.";
 
-export const SPECIALISMS = "health & safety and construction recruitment";
-export const SPECIALISMS_SHORT = "Health & Safety & Construction";
+export const SPECIALISMS = "hiring consultancy for small businesses";
+export const SPECIALISMS_SHORT = "Hiring Consultancy";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/jobs", label: "Jobs" },
-  { href: "/blog", label: "Blog" },
-  { href: "/employers", label: "Employers" },
-  { href: "/candidates", label: "Candidates" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
+  { href: "/blog", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

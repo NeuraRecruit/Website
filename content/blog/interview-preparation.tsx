@@ -159,8 +159,8 @@ export function InterviewPreparationContent() {
       <p>Go in, be yourself, and let the work you&apos;ve already done do its job.</p>
 
       <BlogContactFooter>
-        If you&apos;re a Health, Safety, Environment or Sustainability professional preparing for an
-        interview, or thinking about your next move, we&apos;d be glad to help you get ready.
+        If you&apos;re building a more consistent interview process, or preparing managers to run
+        structured interviews, we&apos;d be glad to help.
       </BlogContactFooter>
     </BlogArticleBody>
   );

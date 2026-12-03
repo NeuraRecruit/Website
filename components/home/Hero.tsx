@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/constants";
+import { SITE_TAGLINE } from "@/lib/constants";
+import { Button } from "@/components/ui/Button";
 import { fadeUp, staggerContainer } from "@/lib/motion";
 
 export function Hero() {
@@ -32,7 +33,7 @@ export function Hero() {
             variants={fadeUp}
             className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-accent sm:text-sm"
           >
-            Neura Recruitment
+            Hiring consultancy for small businesses
           </motion.p>
           <motion.h1
             variants={fadeUp}
@@ -44,8 +45,20 @@ export function Hero() {
             variants={fadeUp}
             className="mt-5 max-w-2xl text-base leading-relaxed text-text-secondary sm:mt-6 sm:text-lg md:text-xl"
           >
-            {SITE_DESCRIPTION}
+            We design and build your recruitment system: role briefs, job ads, interviews and
+            decisions. If you also need a live search run, we can do that too.
           </motion.p>
+          <motion.div
+            variants={fadeUp}
+            className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center"
+          >
+            <Button href="/contact" size="lg">
+              Book a call
+            </Button>
+            <Button href="/services" variant="secondary" size="lg">
+              See how we help
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
     </section>

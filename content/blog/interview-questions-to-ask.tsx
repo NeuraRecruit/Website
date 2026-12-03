@@ -171,9 +171,7 @@ export function InterviewQuestionsToAskContent() {
       </p>
 
       <BlogContactFooter>
-        If you&apos;ve got an interview coming up and want to talk it through, or you&apos;re a Health,
-        Safety, Environment or Sustainability professional considering your next move, we&apos;d be glad
-        to help.
+        If you&apos;re training managers to run better interviews, we&apos;d be glad to help.
       </BlogContactFooter>
     </BlogArticleBody>
   );

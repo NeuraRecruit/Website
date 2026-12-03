@@ -160,8 +160,8 @@ export function HealthSafetySalaryGuide2026Content() {
       <p>That&apos;s what a conversation is for.</p>
 
       <BlogContactFooter>
-        Whether you&apos;re benchmarking a role you&apos;re about to advertise, or wondering what you should be
-        worth, we&apos;d be glad to give you a straight answer.
+        If you&apos;re benchmarking a role you&apos;re about to advertise, we&apos;d be glad to give you a
+        straight answer.
       </BlogContactFooter>
 
       <p className="!mt-6 text-sm text-text-secondary">

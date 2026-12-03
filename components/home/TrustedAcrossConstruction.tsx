@@ -7,17 +7,17 @@ import { fadeUp, staggerContainer } from "@/lib/motion";
 
 const stats = [
   { value: 24, suffix: "h", label: "Response Time" },
-  { value: 100, suffix: "+", label: "Candidates Placed" },
-  { value: 95, suffix: "%", label: "Placement Retention" },
+  { value: 100, suffix: "+", label: "Hires Supported" },
+  { value: 95, suffix: "%", label: "Retention" },
 ];
 
 export function TrustedAcrossConstruction() {
   return (
     <Section blueprint secondary>
       <SectionHeader
-        eyebrow="Trusted Across Health & Safety & Construction"
-        title="Results that speak for themselves"
-        description="We partner with leading health & safety teams and construction firms across the UK to deliver exceptional talent."
+        eyebrow="Grounded in real hiring"
+        title="Recruitment experience, used to fix how you hire"
+        description="Our background is hands-on recruitment. We know what actually works with people, and we use that to build processes small businesses can run. Deep experience in health & safety and construction."
       />
       <motion.div
         variants={staggerContainer}

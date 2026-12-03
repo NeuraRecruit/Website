@@ -170,9 +170,8 @@ export function HseSkills2026Content() {
       </p>
 
       <BlogContactFooter>
-        If you&apos;re looking for your next health and safety role in construction, or you&apos;re an employer
-        trying to find someone with the right skills for the market right now, we&apos;d be glad to have
-        the conversation.
+        If you&apos;re hiring health and safety people in construction and want a process that
+        actually finds the right skills, we&apos;d be glad to talk it through.
       </BlogContactFooter>
     </BlogArticleBody>
   );

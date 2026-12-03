@@ -175,8 +175,8 @@ export function NeboshVsIoshContent() {
       </p>
 
       <BlogContactFooter>
-        If you&apos;re a health and safety professional working out which qualification to do next, or
-        an employer trying to understand what to look for on a CV, we&apos;re happy to talk it through.
+        If you&apos;re hiring and trying to understand what to look for on a CV, we&apos;re happy to talk
+        it through.
       </BlogContactFooter>
     </BlogArticleBody>
   );

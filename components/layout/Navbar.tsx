@@ -54,7 +54,7 @@ export function Navbar() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/neura-logo.png"
-              alt="Neura Recruitment"
+              alt="Neura Recruitment Consultancy"
               style={{ height: "36px", width: "auto", display: "block" }}
             />
           </Link>
@@ -79,8 +79,8 @@ export function Navbar() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <Button href="/apply" size="sm" className="hidden sm:inline-flex">
-              Apply Now
+            <Button href="/contact" size="sm" className="hidden sm:inline-flex">
+              Book a call
             </Button>
 
             <button
@@ -153,8 +153,8 @@ export function Navbar() {
                 transition={{ delay: 0.3 }}
                 className="mt-4"
               >
-                <Button href="/apply" className="w-full">
-                  Apply Now
+                <Button href="/contact" className="w-full">
+                  Book a call
                 </Button>
               </motion.div>
             </nav>

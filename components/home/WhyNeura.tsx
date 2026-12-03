@@ -6,19 +6,19 @@ import { fadeUp } from "@/lib/motion";
 
 const pillars = [
   {
-    title: "Faster Placements",
+    title: "A process you can run",
     description:
-      "Quality candidates delivered quickly. We understand hiring timelines and move at the pace your business needs.",
+      "We build the hiring setup your managers can follow without you in every interview. Scorecards, ads, interviews, decisions — written down and usable.",
   },
   {
-    title: "Reliability",
+    title: "Clarity before you hire",
     description:
-      "Consistent communication and support throughout every placement. No ghosting, no surprises — just dependable service you can count on.",
+      "We start with how you hire today. You see where time, money and good people are being lost, then we design what should replace it.",
   },
   {
-    title: "Relationships",
+    title: "An expert in your corner",
     description:
-      "Long-term partnerships over transactions. We take the time to understand your goals, whether you're building a team or finding your next opportunity.",
+      "Built for owner-managed firms of roughly 5 to 100 staff, without an in-house talent team. Our background is hands-on recruitment, with deep experience in health & safety and construction.",
   },
 ];
 
@@ -27,10 +27,10 @@ export function WhyNeura() {
     <Section secondary>
       <div className="mb-10 sm:mb-14">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-accent">
-          Why Neura
+          Who it is for
         </p>
         <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-text-light sm:text-4xl lg:text-5xl">
-          A recruitment partner built on trust
+          Growing businesses that need to hire well, not guess
         </h2>
       </div>
 

@@ -191,8 +191,8 @@ export function HireHseAdvisorContent() {
       </p>
 
       <BlogContactFooter>
-        If you&apos;re a construction firm looking to hire a health and safety advisor and want help
-        finding the right person, we&apos;d be glad to help.
+        If you&apos;re a construction firm hiring a health and safety advisor and want a clearer
+        process — or hands-on help on the search — we&apos;d be glad to help.
       </BlogContactFooter>
     </BlogArticleBody>
   );

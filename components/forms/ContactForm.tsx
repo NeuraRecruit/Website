@@ -3,8 +3,35 @@
 import Link from "next/link";
 import { useActionState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/Button";
-import { Input, Textarea } from "@/components/ui/FormFields";
+import { Input, Select, Textarea } from "@/components/ui/FormFields";
 import { submitContact, type ContactState } from "@/app/actions/submit-contact";
+
+const COMPANY_SIZE_OPTIONS = [
+  { label: "Select…", value: "" },
+  { label: "1–4 staff", value: "1-4" },
+  { label: "5–19 staff", value: "5-19" },
+  { label: "20–49 staff", value: "20-49" },
+  { label: "50–100 staff", value: "50-100" },
+  { label: "100+ staff", value: "100+" },
+];
+
+const CHALLENGE_OPTIONS = [
+  { label: "Select…", value: "" },
+  { label: "Hiring is too slow", value: "too-slow" },
+  { label: "Mis-hires / poor fit", value: "mis-hires" },
+  { label: "No consistent process", value: "no-process" },
+  { label: "Owner doing all the hiring", value: "owner-time" },
+  { label: "Cannot attract the right people", value: "attraction" },
+  { label: "Other", value: "other" },
+];
+
+const ROLES_PER_YEAR_OPTIONS = [
+  { label: "Select…", value: "" },
+  { label: "1–2", value: "1-2" },
+  { label: "3–5", value: "3-5" },
+  { label: "6–10", value: "6-10" },
+  { label: "10+", value: "10+" },
+];
 
 const initialState: ContactState = {};
 
@@ -25,7 +52,7 @@ export function ContactForm() {
       >
         <h3 className="text-xl font-semibold text-text-light">Message sent</h3>
         <p className="mt-3 text-text-secondary">
-          Thank you for getting in touch. We&apos;ll respond to your message soon.
+          Thank you. We&apos;ll read how you hire today and get back to you to book a call.
         </p>
       </div>
     );
@@ -71,10 +98,29 @@ export function ContactForm() {
         error={state.fieldErrors?.company?.[0]}
       />
 
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Select
+          name="company_size"
+          label="Company size"
+          options={COMPANY_SIZE_OPTIONS}
+        />
+        <Select
+          name="roles_per_year"
+          label="Roles hired per year"
+          options={ROLES_PER_YEAR_OPTIONS}
+        />
+      </div>
+
+      <Select
+        name="hiring_challenge"
+        label="Biggest hiring challenge"
+        options={CHALLENGE_OPTIONS}
+      />
+
       <Textarea
         name="message"
-        label="Message"
-        placeholder="How can we help?"
+        label="Tell us how you hire today"
+        placeholder="How do you fill roles now? What is getting in the way?"
         required
         error={state.fieldErrors?.message?.[0]}
       />
